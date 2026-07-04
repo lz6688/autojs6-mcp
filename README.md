@@ -10,10 +10,11 @@
 - `stop_script`：按 `sessionId` 停止脚本
 - `stop_all`：停止设备上所有脚本
 - `save_script`：把脚本内容保存到设备工作目录
-- `run_project`：把本地项目目录打成 zip 推送到设备并运行
+- `run_project`：把本地项目目录打成 zip 推送到设备并运行（自动排除 `node_modules`/`.git`/`build`/`dist` 等，并读取 `project.json` 的 `ignore` 列表；内置 16 MB zip 上限以防设备 OOM）
 - `read_logs`：读取会话的增量日志
 - `list_devices` / `connect_device` / `adb_command`：常用 ADB 工作流
 - `forward_port`：为 USB/模拟器设备建立 `adb forward tcp:7347 tcp:7347`
+- `push_directory`：递归 push 本地目录到设备，逐文件上传 + 自动 `mkdir -p`，规避 `adb push dir dir/` 在目标已存在时嵌套成 `dir/dir/` 的坑
 
 ## 环境要求
 

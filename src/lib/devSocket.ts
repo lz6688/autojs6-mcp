@@ -185,17 +185,24 @@ export class DevSocket extends EventEmitter {
   }
 
   /**
-   * Send a bytes_command: a JSON frame carrying the command metadata (with md5 of id),
-   * followed by a BYTES frame carrying the zip payload.
+   * Send a bytes_command: a JSON frame carrying the command metadata (with md5 of
+   * the zip payload), followed by a BYTES frame carrying the zip payload.
+   *
+   * The device side (JsonSocketServer.onSocketData) reads `md5` from the TOP
+   * LEVEL of the JSON frame (obj["md5"]), and matches it against the md5 of the
+   * raw bytes payload (bytes.md5().hex()). So:
+   *   - md5 MUST be at the top level (not nested under data)
+   *   - md5 MUST be md5(zipBytes), not md5(id)
+   * Otherwise the device throws NPE on obj["md5"].asString, or the bytes frame
+   * never matches a pending command and the project never launches.
    */
   writeBytesCommand(data: Record<string, unknown>, zip: Buffer): void {
     if (!this.sock || this.closed) {
       throw new Error("DevSocket is not connected");
     }
-    const id = data.id;
-    const md5 = typeof id === "string" ? crypto.createHash("md5").update(id).digest("hex") : "";
+    const md5 = crypto.createHash("md5").update(zip).digest("hex");
     const metaJson = Buffer.from(
-      JSON.stringify({ type: "bytes_command", data: { ...data, md5 } }),
+      JSON.stringify({ type: "bytes_command", md5, data: { ...data } }),
       "utf8",
     );
 

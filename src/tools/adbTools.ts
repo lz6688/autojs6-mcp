@@ -1,7 +1,10 @@
 import { z } from "zod";
+import { readdirSync, statSync } from "node:fs";
+import path from "node:path";
 import type { AppConfig } from "../lib/config.js";
 import { buildCommandEnv, getAdbBinary } from "../lib/config.js";
 import { runExecFile, runShellCommand } from "../lib/command.js";
+import { resolveDevice } from "../lib/device.js";
 import type { RegisteredTool } from "../lib/mcp.js";
 import { textResult } from "../lib/mcp.js";
 
@@ -16,6 +19,13 @@ const adbCommandSchema = z.object({
 const forwardSchema = z.object({
   device: z.string().optional(),
   port: z.number().int().min(1).max(65535).optional(),
+});
+
+const pushDirectorySchema = z.object({
+  device: z.string().optional(),
+  localPath: z.string().min(1),
+  remotePath: z.string().min(1),
+  exclude: z.array(z.string()).optional(),
 });
 
 export function createAdbTools(config: AppConfig): RegisteredTool[] {
@@ -118,6 +128,97 @@ export function createAdbTools(config: AppConfig): RegisteredTool[] {
           device: device ?? "(default)",
           localAddress: `127.0.0.1:${port}`,
           ...result,
+        });
+      },
+    },
+    {
+      definition: {
+        name: "push_directory",
+        description:
+          "把本地目录递归 push 到设备，自动 mkdir -p 远程父目录，逐文件上传以避免 `adb push dir dir/` 在目标已存在时嵌套成 dir/dir/ 的坑。返回每个文件的 push 结果。",
+        inputSchema: {
+          type: "object",
+          properties: {
+            device: { type: "string", description: "设备序列号或 ip[:port]，可选；未提供时使用默认设备。" },
+            localPath: { type: "string", description: "本地目录绝对路径。" },
+            remotePath: { type: "string", description: "设备上目标目录绝对路径（如 /sdcard/my_proj/）。" },
+            exclude: {
+              type: "array",
+              items: { type: "string" },
+              description: "要跳过的顶层子目录/文件名（如 [\"node_modules\",\"web\"]），可选。",
+            },
+          },
+          required: ["localPath", "remotePath"],
+        },
+      },
+      handler: async (args) => {
+        const parsed = pushDirectorySchema.parse(args);
+        const device = resolveDevice(parsed.device, config);
+        const env = buildCommandEnv(config);
+        const adb = getAdbBinary(config);
+        const excludeSet = new Set(parsed.exclude ?? []);
+
+        const localRoot = path.resolve(parsed.localPath);
+        const remoteRoot = parsed.remotePath.replace(/\/+$/, "");
+
+        // Collect (relPosixPath, absLocalPath) for every file to push.
+        const files: { rel: string; abs: string }[] = [];
+        const walk = (abs: string, rel: string) => {
+          for (const entry of readdirSync(abs)) {
+            if (excludeSet.has(entry)) continue;
+            const full = path.join(abs, entry);
+            const relPath = rel ? `${rel}/${entry}` : entry;
+            const st = statSync(full);
+            if (st.isDirectory()) {
+              walk(full, relPath);
+            } else if (st.isFile()) {
+              files.push({ rel: relPath.split(path.sep).join("/"), abs: full });
+            }
+          }
+        };
+        try {
+          walk(localRoot, "");
+        } catch (err) {
+          return textResult({ success: false, error: `Failed to walk ${localRoot}: ${(err as Error).message}` });
+        }
+
+        if (files.length === 0) {
+          return textResult({ success: false, error: `No files found under ${localRoot}` });
+        }
+
+        // Ensure the remote root exists. mkdir -p is idempotent and safe.
+        await runExecFile(adb, ["-s", device, "shell", "mkdir", "-p", remoteRoot], env);
+
+        const results: { rel: string; remote: string; ok: boolean; bytes: number; error?: string }[] = [];
+        let okCount = 0;
+        for (const f of files) {
+          const remoteFile = `${remoteRoot}/${f.rel}`;
+          // Ensure parent dir exists for nested files.
+          const slash = remoteFile.lastIndexOf("/");
+          if (slash > remoteRoot.length) {
+            const parent = remoteFile.slice(0, slash);
+            await runExecFile(adb, ["-s", device, "shell", "mkdir", "-p", parent], env);
+          }
+          const r = await runExecFile(adb, ["-s", device, "push", f.abs, remoteFile], env);
+          const ok = r.exitCode === 0;
+          if (ok) okCount += 1;
+          let bytes = 0;
+          try {
+            bytes = statSync(f.abs).size;
+          } catch {
+            /* ignore */
+          }
+          results.push({ rel: f.rel, remote: remoteFile, ok, bytes, error: ok ? undefined : r.stderr.trim() || r.stdout.trim() });
+        }
+
+        return textResult({
+          success: okCount === files.length,
+          device,
+          localPath: localRoot,
+          remotePath: remoteRoot,
+          totalFiles: files.length,
+          pushedFiles: okCount,
+          results,
         });
       },
     },
