@@ -14,6 +14,7 @@ import { createAdbTools } from "./tools/adbTools.js";
 import { createScriptTools } from "./tools/scriptTools.js";
 import { createProjectTools } from "./tools/projectTools.js";
 import { createSessionTools } from "./tools/sessionTools.js";
+import { createDocsTools } from "./tools/docsTools.js";
 
 type ToolHandler = (args: unknown) => Promise<CallToolResult>;
 
@@ -34,6 +35,7 @@ export function createServer() {
     createScriptTools(config, connections, sessions),
     createProjectTools(config, connections, sessions),
     createSessionTools(sessions),
+    createDocsTools(),
   ];
 
   const tools: Tool[] = [];

@@ -7,6 +7,7 @@ import type { RegisteredTool } from "../lib/mcp.js";
 import { textResult } from "../lib/mcp.js";
 import type { ConnectionManager } from "../lib/connectionManager.js";
 import type { SessionStore } from "../lib/sessionStore.js";
+import { docsHint } from "./docsTools.js";
 
 const runSchema = z.object({
   device: z.string().optional(),
@@ -34,7 +35,7 @@ export function createScriptTools(
       definition: {
         name: "run_script",
         description:
-          "在设备上运行一段内联 JavaScript 代码（通过 AutoJs6 DevPlugin TCP 协议）。返回 sessionId，可用 read_logs 读取日志、stop_script 停止。",
+          "在设备上运行一段内联 JavaScript 代码（通过 AutoJs6 DevPlugin TCP 协议）。返回 sessionId，可用 read_logs 读取日志、stop_script 停止。" + docsHint,
         inputSchema: {
           type: "object",
           properties: {
@@ -136,7 +137,7 @@ export function createScriptTools(
     {
       definition: {
         name: "save_script",
-        description: "把一段脚本内容保存到设备上 AutoJs6 的工作目录。",
+        description: "把一段脚本内容保存到设备上 AutoJs6 的工作目录。" + docsHint,
         inputSchema: {
           type: "object",
           properties: {

@@ -10,6 +10,7 @@ import type { RegisteredTool } from "../lib/mcp.js";
 import { textResult } from "../lib/mcp.js";
 import type { ConnectionManager } from "../lib/connectionManager.js";
 import type { SessionStore } from "../lib/sessionStore.js";
+import { docsHint } from "./docsTools.js";
 
 const runProjectSchema = z.object({
   device: z.string().optional(),
@@ -136,7 +137,7 @@ export function createProjectTools(
       definition: {
         name: "run_project",
         description:
-          "把本地 AutoJs6 项目目录打成 zip 并通过 DevPlugin bytes_command 发到设备运行。返回 sessionId 用于 read_logs。",
+          "把本地 AutoJs6 项目目录打成 zip 并通过 DevPlugin bytes_command 发到设备运行。返回 sessionId 用于 read_logs。" + docsHint,
         inputSchema: {
           type: "object",
           properties: {

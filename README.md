@@ -16,6 +16,16 @@
 - `forward_port`：为 USB/模拟器设备建立 `adb forward tcp:7347 tcp:7347`
 - `push_directory`：递归 push 本地目录到设备，逐文件上传 + 自动 `mkdir -p`，规避 `adb push dir dir/` 在目标已存在时嵌套成 `dir/dir/` 的坑
 
+## API 文档检索（编写脚本前必查）
+
+`docs/` 内置了 AutoJs6 6.6.4 官方 API 文档（约 90 个模块）。**编写或调试脚本前，应先调用以下工具查阅文档，按文档中的签名与示例编写，不要凭记忆臆测 API**（AutoJs6 是 Auto.js 系列的活跃 fork，API 与老版本有差异）：
+
+- `list_docs`：列出所有可用的文档模块（`app` / `device` / `floaty` / `automator` / `image` / `ocr` / `ui` / `global` / `http` / `shell` …）
+- `search_docs({ query, limit? })`：按关键词搜索方法签名与片段。`query` 可为模块名（`app`）、方法名（`launchPackage`）、或中文词（`悬浮窗`）
+- `read_doc({ module, anchor? })`：读取某模块的纯文本内容；给定 `anchor` 时只返回单个方法段落（签名 + 参数 + 示例）
+
+典型流程：`search_docs({ query: "launchPackage" })` → 拿到 `anchor: "app_app_launchpackage_packagename"` 与签名 `app.launchPackage(packageName)` → `read_doc({ module: "app", anchor: "app_app_launchpackage_packagename" })` 看完整说明 → `run_script({ script: "app.launchPackage('com.tencent.mm')" })`。
+
 ## 环境要求
 
 - Node.js 18 及以上

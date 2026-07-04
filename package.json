@@ -1,6 +1,6 @@
 {
   "name": "autojs6-mcp",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "MCP server for AutoJs6 remote control (DevPlugin protocol) and ADB workflows",
   "type": "module",
   "main": "dist/index.js",
@@ -21,6 +21,12 @@
   },
   "files": [
     "dist",
+    "docs/**/*.html",
+    "!docs/all.html",
+    "!docs/404.html",
+    "!docs/coverpage.html",
+    "!docs/sidebar.html",
+    "!docs/index.html",
     "README.md"
   ],
   "keywords": [

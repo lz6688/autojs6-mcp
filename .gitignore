@@ -2,3 +2,9 @@ node_modules/
 dist/
 *.log
 .DS_Store
+
+# docs/ site assets — only the *.html API pages are tracked; fonts/css/images
+# are not needed for MCP doc retrieval and bloat the repo.
+docs/assets/
+docs/images/
+docs/plugins/
