@@ -18,9 +18,10 @@
 
 ## API 文档检索（编写脚本前必查）
 
-`docs/` 内置了 AutoJs6 6.6.4 官方 API 文档（约 90 个模块）。**编写或调试脚本前，应先调用以下工具查阅文档，按文档中的签名与示例编写，不要凭记忆臆测 API**（AutoJs6 是 Auto.js 系列的活跃 fork，API 与老版本有差异）：
+`docs/` 内置了 AutoJs6 / AutoPG 的 API 文档（6.6.4 全量 + 6.7.0 新增页面，共 110 个模块）。**编写或调试脚本前，应先调用以下工具查阅文档，按文档中的签名与示例编写，不要凭记忆臆测 API**（AutoJs6 是 Auto.js 系列的活跃 fork，API 与老版本有差异）：
 
 - `list_docs`：列出所有可用的文档模块（`app` / `device` / `floaty` / `automator` / `image` / `ocr` / `ui` / `global` / `http` / `shell` …）
+- 6.7.0 新增：`cvt`（单位转换）/ `fmt`（数据格式化）/ `frida` / `imgui` / `mediainfo` / `zip`（文件压缩）/ `yolo`（目标检测）/ `ime`（内置输入法）
 - `search_docs({ query, limit? })`：按关键词搜索方法签名与片段。`query` 可为模块名（`app`）、方法名（`launchPackage`）、或中文词（`悬浮窗`）
 - `read_doc({ module, anchor? })`：读取某模块的纯文本内容；给定 `anchor` 时只返回单个方法段落（签名 + 参数 + 示例）
 

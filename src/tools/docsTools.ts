@@ -62,9 +62,12 @@ function loadModule(module: string): DocModule | null {
   const title = titleMatch ? decodeEntities(titleMatch[1]).trim() : module;
 
   // Each API method is introduced by an <h2>...<a class="mark" id="...">#</a>...</h2>.
-  // Split the file into sections at those marked h2 boundaries.
-  const h2Regex = /<h2[^>]*>([\s\S]*?)<a[^>]*class="mark"[^>]*id="([^"]+)"[^>]*>[\s\S]*?<\/h2>/gi;
+  // Split the file into sections at those marked heading boundaries.
+  // Hand-written pages (e.g. ime.html, yolo.html) instead use plain
+  // <h3 id="...">signature</h3> headings with no anchor child — fall back to
+  // id-bearing h2/h3 within the content area so those modules stay searchable.
   const marks: { anchor: string; signature: string; end: number }[] = [];
+  const h2Regex = /<h2[^>]*>([\s\S]*?)<a[^>]*class="mark"[^>]*id="([^"]+)"[^>]*>[\s\S]*?<\/h2>/gi;
   let m: RegExpExecArray | null;
   while ((m = h2Regex.exec(raw)) !== null) {
     marks.push({
@@ -72,6 +75,25 @@ function loadModule(module: string): DocModule | null {
       signature: stripHtml(m[1]),
       end: m.index + m[0].length,
     });
+  }
+
+  if (marks.length === 0) {
+    // Heading text and its id can appear in either order, so scan each heading
+    // tag once and pull the id/body out of it independently.
+    const apicontent = raw.indexOf('id="apicontent"');
+    const body = apicontent === -1 ? raw : raw.slice(apicontent);
+    const offset = apicontent === -1 ? 0 : apicontent;
+    const headingRegex = /<h([23])([^>]*)>([\s\S]*?)<\/h\1>/gi;
+    while ((m = headingRegex.exec(body)) !== null) {
+      const idMatch = m[2].match(/\bid="([^"]+)"/);
+      if (!idMatch || idMatch[1] === "toc") continue;
+      const inner = m[3].replace(/<a[^>]*class="mark"[^>]*>[\s\S]*?<\/a>/gi, "");
+      marks.push({
+        anchor: idMatch[1],
+        signature: stripHtml(inner),
+        end: offset + m.index + m[0].length,
+      });
+    }
   }
 
   const sections: DocSection[] = [];

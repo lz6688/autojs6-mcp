@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <title>YOLO | AutoPG 文档</title>
+    <link rel="stylesheet" href="assets/fonts.css">
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/sh.css">
+    <link rel="stylesheet" href="plugins/docsify-copy-code@2-styles.css">
+</head>
+<body class="alt apidoc" id="api-section-yolo">
+<div id="content" class="clearfix">
+    <div id="column1" data-id="yolo" class="interior">
+        <header>
+            <h1>YOLO (You Only Look Once) 目标检测</h1>
+            <hr>
+        </header>
+
+        <div id="toc">
+            <h2>目录</h2>
+            <ul>
+                <li><a href="#yolo_yolo_loadmodel_options">yolo.loadModel(options)</a></li>
+                <li><a href="#yolo_detector_detect_image_options">detector.detect(image, [options])</a></li>
+                <li><a href="#yolo_detector_release">detector.release()</a></li>
+                <li><a href="#yolo_example">使用示例</a></li>
+            </ul>
+        </div>
+
+        <div id="apicontent">
+            <p><code>yolo</code> 模块用于加载 YOLOv5 / YOLOv8 / YOLOv11 ONNX 模型，并进行极速目标检测推断。底层基于 Native C++ ONNX Runtime 驱动，支持 GPU/NNAPI 硬件加速与零拷贝图像传输。</p>
+
+            <h3 id="yolo_yolo_loadmodel_options">yolo.loadModel(options)</h3>
+            <ul>
+                <li><code>options</code> {Object}
+                    <ul>
+                        <li><code>model</code> {string} 模型 `.onnx` 文件的绝对路径（必需）。</li>
+                        <li><code>labels</code> {Array&lt;string&gt; | string} 类别名称列表，或标签文件路径（可选）。</li>
+                        <li><code>version</code> {string} YOLO 模型版本（`"auto"`, `"v5"`, `"v8"`, `"v11"`，默认 `"auto"`）。</li>
+                        <li><code>confThreshold</code> {number} 置信度阈值 (0.0 ~ 1.0，默认 0.25)。</li>
+                        <li><code>iouThreshold</code> {number} NMS 抑制重叠度阈值 (0.0 ~ 1.0，默认 0.45)。</li>
+                        <li><code>useGpu</code> {boolean} 是否使用 GPU/NNAPI 硬件加速（默认 `false`）。</li>
+                        <li><code>threads</code> {number} CPU 推理线程数（默认 4）。</li>
+                    </ul>
+                </li>
+                <li>返回: {YoloDetector} 检测器实例</li>
+            </ul>
+
+            <h3 id="yolo_detector_detect_image_options">detector.detect(image, [options])</h3>
+            <ul>
+                <li><code>image</code> {ImageWrapper} 传入 AutoPG 图片对象（如 `images.captureScreen()`）。</li>
+                <li><code>options</code> {Object} [可选] 临时覆盖置信度或 NMS 阈值。</li>
+                <li>返回: {Array&lt;Object&gt;} 检测结果数组：
+                    <pre><code>[
+  {
+    label: "button",      // 类别名称
+    classId: 0,           // 类别索引
+    confidence: 0.95,     // 置信度 (0.0~1.0)
+    bounds: {             // 目标在原图中的像素坐标
+      x: 100,
+      y: 200,
+      width: 80,
+      height: 40
+    }
+  }
+]</code></pre>
+                </li>
+            </ul>
+
+            <h3 id="yolo_detector_release">detector.release() / detector.destroy()</h3>
+            <p>释放 C++ Native 层的模型对象内存。如果脚本未调用，脚本退出时框架也会自动兜底释放，防止显存与堆内存泄漏。</p>
+
+            <h3 id="yolo_example">使用示例</h3>
+            <pre><code class="lang-javascript">// 加载 YOLO 模型
+const detector = yolo.loadModel({
+    model: "/sdcard/models/yolov8n.onnx",
+    labels: ["person", "car", "bus"],
+    confThreshold: 0.3,
+    useGpu: true,
+});
+
+// 截屏并检测
+const img = images.captureScreen();
+const results = detector.detect(img);
+
+// 输出检测结果
+results.forEach((item) => {
+    log(`找到 ${item.label}, 置信度: ${(item.confidence * 100).toFixed(1)}%`);
+    log(`坐标: x=${item.bounds.x}, y=${item.bounds.y}, w=${item.bounds.width}, h=${item.bounds.height}`);
+});
+
+// 手动释放资源
+detector.release();
+</code></pre>
+        </div>
+    </div>
+</div>
+</body>
+</html>

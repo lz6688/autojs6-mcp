@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <title>AutoJs6 本体应用 | AutoJs6 文档 - 6.6.4</title>
+    <title>AutoPG 本体应用 | AutoPG 文档 - 6.6.4</title>
     <link rel="stylesheet" href="assets/fonts.css">
     <link rel="stylesheet" href="assets/style.css">
     <link rel="stylesheet" href="assets/sh.css">
@@ -17,7 +17,7 @@
     <div id="column2" class="interior">
         <div id="intro" class="interior">
             <a href="/" title="返回首页">
-                AutoJs6
+                AutoPG
             </a>
         </div>
         <ul>
@@ -29,7 +29,7 @@
 <div class="line"></div>
 
 <ul>
-<li><a class="nav-manual" href="manual.html">Manual - AutoJs6 使用手册</a></li>
+<li><a class="nav-manual" href="manual.html">Manual - AutoPG 使用手册</a></li>
 <li><a class="nav-qa" href="qa.html">Q &amp; A - 疑难解答</a></li>
 </ul>
 <div class="line"></div>
@@ -37,7 +37,7 @@
 <ul>
 <li><a class="nav-global" href="global.html">Global - 全局对象</a></li>
 <li><a class="nav-automator" href="automator.html">Automator - 自动化</a></li>
-<li><a class="nav-autojs active" href="autojs.html">AutoJs6 - 本体应用</a></li>
+<li><a class="nav-autojs active" href="autojs.html">AutoPG - 本体应用</a></li>
 <li><a class="nav-app" href="app.html">App - 通用应用</a></li>
 <li><a class="nav-color" href="color.html">Color - 颜色</a></li>
 <li><a class="nav-image" href="image.html">Image - 图像</a></li>
@@ -154,15 +154,15 @@
 <div class="line"></div>
 
 <ul>
-<li><a class="nav-http-project-autojs6-com" href="http://project.autojs6.com">GitHub - 应用项目地址</a></li>
-<li><a class="nav-http-docs-project-autojs6-com" href="http://docs-project.autojs6.com">GitHub - 文档项目地址</a></li>
+<li><a class="nav-http-project-autopg-com" href="http://project.autopg.com">GitHub - 应用项目地址</a></li>
+<li><a class="nav-http-docs-project-autopg-com" href="http://docs-project.autopg.com">GitHub - 文档项目地址</a></li>
 </ul>
 
     </div>
 
     <div id="column1" data-id="autojs" class="interior">
         <header>
-            <h1>AutoJs6 文档 - 6.6.4</h1>
+            <h1>AutoPG 文档 - 6.6.4</h1>
             <div id="gtoc">
                 <p class="index">
                     <a href="index.html" name="toc">索引</a> |
@@ -175,7 +175,7 @@
         <div id="toc">
             <h2>目录</h2>
             <ul>
-<li><span class="stability_undefined"><a href="#autojs_autojs6">AutoJs6 本体应用</a></span><ul>
+<li><span class="stability_undefined"><a href="#autojs_autopg">AutoPG 本体应用</a></span><ul>
 <li><span class="stability_undefined"><a href="#autojs_m_getlanguage">[m] getLanguage</a></span><ul>
 <li><span class="stability_undefined"><a href="#autojs_getlanguage">getLanguage()</a></span></li>
 </ul>
@@ -243,8 +243,8 @@
         </div>
 
         <div id="apicontent">
-            <h1>AutoJs6 本体应用<span><a class="mark" href="#autojs_autojs6" id="autojs_autojs6">#</a></span></h1>
-<p>autojs 全局对象主要包含与 AutoJs6 应用本身相关的属性及方法, 如获取 AutoJs6 的 [ Root 状态 / 语言标签 / 权限状态 ] 等.</p>
+            <h1>AutoPG 本体应用<span><a class="mark" href="#autojs_autopg" id="autojs_autopg">#</a></span></h1>
+<p>autojs 全局对象主要包含与 AutoPG 应用本身相关的属性及方法, 如获取 AutoPG 的 [ Root 状态 / 语言标签 / 权限状态 ] 等.</p>
 <hr>
 <p style="font: bold 2em sans-serif; color: #FF7043">autojs</p>
 
@@ -255,7 +255,7 @@
 <ul>
 <li><ins><strong>returns</strong></ins> { <span class="type"><a href="https://docs.oracle.com/javase/8/docs/api/java/util/Locale.html">java.util.Locale</a></span> }</li>
 </ul>
-<p>获取 AutoJs6 <code>语言</code> 设置选项.</p>
+<p>获取 AutoPG <code>语言</code> 设置选项.</p>
 <p>此方法返回一个 java.util.Locale 对象, 如需返回其标签名, 如 <code>en-US</code>, <code>zh-CN</code> 等, 可使用 <code>autojs.getLanguage().toLanguageTag()</code> 或直接使用 <a href="#autojs_m_getlanguagetag">autojs.getLanguageTag()</a> 方法.</p>
 <pre><code class="lang-js">console.log(autojs.getLanguage().getDisplayName()); /* e.g. 日本語 */
 </code></pre>
@@ -265,7 +265,7 @@
 <ul>
 <li><ins><strong>returns</strong></ins> { <span class="type"><a href="dataTypes.html#datatypes_string">string</a></span> }</li>
 </ul>
-<p>获取 AutoJs6 语言设置选项.</p>
+<p>获取 AutoPG 语言设置选项.</p>
 <p>此方法返回 <a href="https://en.wikipedia.org/wiki/IETF_language_tag">IETF 语言标签</a>, 相当于 <code>autojs.getLanguage().toLanguageTag()</code>:</p>
 <pre><code class="lang-js">console.log(autojs.getLanguageTag()); /* e.g. en-US */
 </code></pre>
@@ -278,17 +278,17 @@
 <ul>
 <li><ins><strong>returns</strong></ins> { <span class="type"><a href="dataTypes.html#datatypes_boolean">boolean</a></span> }</li>
 </ul>
-<p>获取 AutoJs6 的 Root 权限有效性.</p>
+<p>获取 AutoPG 的 Root 权限有效性.</p>
 <pre><code class="lang-js">console.log(autojs.isRootAvailable()); // e.g. true
 </code></pre>
-<p>注意上述示例的检测结果取决于 AutoJs6 的 <code>强制 Root 权限检查</code> 设置.<br>此设置可通过 AutoJs6 应用设置修改, 或 <a href="#autojs_m_setrootmode">setRootMode</a> 方法携带 <code>isWriteIntoPreference</code> 参数实现修改.</p>
+<p>注意上述示例的检测结果取决于 AutoPG 的 <code>强制 Root 权限检查</code> 设置.<br>此设置可通过 AutoPG 应用设置修改, 或 <a href="#autojs_m_setrootmode">setRootMode</a> 方法携带 <code>isWriteIntoPreference</code> 参数实现修改.</p>
 <h2>[m] getRootMode<span><a class="mark" href="#autojs_m_getrootmode" id="autojs_m_getrootmode">#</a></span></h2>
 <h3>getRootMode()<span><a class="mark" href="#autojs_getrootmode" id="autojs_getrootmode">#</a></span></h3>
 <p><strong><code>6.2.0</code></strong></p>
 <ul>
 <li><ins><strong>returns</strong></ins> { <span class="type"><a href="dataTypes.html#datatypes_rootmode">RootMode</a></span> }</li>
 </ul>
-<p>获取 AutoJs6 的 Root 权限状态.</p>
+<p>获取 AutoPG 的 Root 权限状态.</p>
 <pre><code class="lang-js"> /* 是否为 &#39;自动检测 Root 权限&#39; 状态. */
 console.log(autojs.getRootMode() === RootMode.AUTO_DETECT);
 /* 是否为 &#39;强制 Root 模式&#39; 状态. */
@@ -304,23 +304,23 @@ console.log(autojs.getRootMode() === RootMode.FORCE_NON_ROOT);
 <li><strong>[ isWriteIntoPreference = <code>false</code> ]</strong> { <span class="type"><a href="dataTypes.html#datatypes_boolean">boolean</a></span> } - 是否写入应用设置</li>
 <li><ins><strong>returns</strong></ins> { <span class="type"><a href="dataTypes.html#datatypes_void">void</a></span> }</li>
 </ul>
-<p>设置 AutoJs6 的 Root 模式.</p>
-<p>默认情况下, AutoJs6 将根据 <code>su</code> 二进制名称特征来判断是否具有 Root 权限.
-但有时设备可能使用了非常规 Root 方式或 Root 权限检测结果出现异常, 此时可设置 <code>强制 Root 模式</code> 或 <code>强制非 Root 模式</code> 来改变 AutoJs6 对 Root 权限的检测结果.</p>
+<p>设置 AutoPG 的 Root 模式.</p>
+<p>默认情况下, AutoPG 将根据 <code>su</code> 二进制名称特征来判断是否具有 Root 权限.
+但有时设备可能使用了非常规 Root 方式或 Root 权限检测结果出现异常, 此时可设置 <code>强制 Root 模式</code> 或 <code>强制非 Root 模式</code> 来改变 AutoPG 对 Root 权限的检测结果.</p>
 <p>以设置 &#39;强制 Root 模式&#39; 为例:</p>
 <pre><code class="lang-js">autojs.setRootMode(RootMode.FORCE_ROOT);
 autojs.setRootMode(&#39;root&#39;); /* 同上. */
 autojs.setRootMode(1); /* 同上. */
 autojs.setRootMode(true); /* 同上. */
 </code></pre>
-<p>上述示例设置的 Root 模式, 将影响 <a href="#autojs_m_isrootavailable">isRootAvailable</a> 的结果, 使其固定返回 <code>true</code>.<br>如果设置为 <code>RootMode.FORCE_NON_ROOT</code>, <a href="#autojs_m_isrootavailable">isRootAvailable</a> 将固定返回 <code>false</code>.<br>如果设置为 <code>RootMode.AUTO_DETECT</code>, <a href="#autojs_m_isrootavailable">isRootAvailable</a> 将根据 AutoJs6 是否具有 <code>su</code> 二进制名称特征决定其返回结果.  </p>
+<p>上述示例设置的 Root 模式, 将影响 <a href="#autojs_m_isrootavailable">isRootAvailable</a> 的结果, 使其固定返回 <code>true</code>.<br>如果设置为 <code>RootMode.FORCE_NON_ROOT</code>, <a href="#autojs_m_isrootavailable">isRootAvailable</a> 将固定返回 <code>false</code>.<br>如果设置为 <code>RootMode.AUTO_DETECT</code>, <a href="#autojs_m_isrootavailable">isRootAvailable</a> 将根据 AutoPG 是否具有 <code>su</code> 二进制名称特征决定其返回结果.  </p>
 <p>在没有特殊需求的情况下, 建议始终保持 Root 模式为 &#39;自动&#39; 模式.</p>
 <p>需额外留意, Root 模式修改仅对当前 <code>运行时 (Runtime)</code> 有效, 当脚本结束时, 已设置的 Root 模式将自动还原为 &#39;自动&#39; 模式, 即 <code>RootMode.AUTO_DETECT</code>.</p>
 <p>如需将保留修改的 Root 模式, 可使用 <code>isWriteIntoPreference</code> 参数, 修改将立即写入应用设置中:</p>
 <pre><code class="lang-js">autojs.setRootMode(RootMode.FORCE_ROOT, true);
 </code></pre>
-<p>上述示例代码的效果, 等效于在 AutoJs6 应用中进行如下设置:</p>
-<pre><code class="lang-text">[ AutoJs6 设置 ] - [ 强制 Root 权限检查 ] - [ 强制 Root 模式 ] # [ 选择 ]
+<p>上述示例代码的效果, 等效于在 AutoPG 应用中进行如下设置:</p>
+<pre><code class="lang-text">[ AutoPG 设置 ] - [ 强制 Root 权限检查 ] - [ 强制 Root 模式 ] # [ 选择 ]
 </code></pre>
 <h2>[m] canModifySystemSettings<span><a class="mark" href="#autojs_m_canmodifysystemsettings" id="autojs_m_canmodifysystemsettings">#</a></span></h2>
 <h3>canModifySystemSettings()<span><a class="mark" href="#autojs_canmodifysystemsettings" id="autojs_canmodifysystemsettings">#</a></span></h3>
@@ -328,30 +328,30 @@ autojs.setRootMode(true); /* 同上. */
 <ul>
 <li><ins><strong>returns</strong></ins> { <span class="type"><a href="dataTypes.html#datatypes_boolean">boolean</a></span> }</li>
 </ul>
-<p>获取 AutoJs6 的 <code>修改系统设置</code> 权限状态.</p>
+<p>获取 AutoPG 的 <code>修改系统设置</code> 权限状态.</p>
 <pre><code class="lang-js">console.log(autojs.canModifySystemSettings()); // e.g. true
 </code></pre>
-<p>拥有 <code>修改系统设置</code> 后, AutoJs6 可以通过脚本修改部分系统设置, 如修改屏幕超时参数, 修改媒体音量值等.</p>
+<p>拥有 <code>修改系统设置</code> 后, AutoPG 可以通过脚本修改部分系统设置, 如修改屏幕超时参数, 修改媒体音量值等.</p>
 <h2>[m] canWriteSecureSettings<span><a class="mark" href="#autojs_m_canwritesecuresettings" id="autojs_m_canwritesecuresettings">#</a></span></h2>
 <h3>canWriteSecureSettings()<span><a class="mark" href="#autojs_canwritesecuresettings" id="autojs_canwritesecuresettings">#</a></span></h3>
 <p><strong><code>6.2.0</code></strong></p>
 <ul>
 <li><ins><strong>returns</strong></ins> { <span class="type"><a href="dataTypes.html#datatypes_boolean">boolean</a></span> }</li>
 </ul>
-<p>获取 AutoJs6 的 <code>修改安全设置</code> 权限状态.</p>
+<p>获取 AutoPG 的 <code>修改安全设置</code> 权限状态.</p>
 <pre><code class="lang-js">console.log(autojs.canWriteSecureSettings()); // e.g. true
 </code></pre>
-<p>拥有 <code>修改安全设置</code> 后, AutoJs6 可以通过脚本修改部分安全设置, 如修改屏幕常亮类别参数, 修改无障碍服务列表内容等.</p>
+<p>拥有 <code>修改安全设置</code> 后, AutoPG 可以通过脚本修改部分安全设置, 如修改屏幕常亮类别参数, 修改无障碍服务列表内容等.</p>
 <h2>[m] canDisplayOverOtherApps<span><a class="mark" href="#autojs_m_candisplayoverotherapps" id="autojs_m_candisplayoverotherapps">#</a></span></h2>
 <h3>canDisplayOverOtherApps()<span><a class="mark" href="#autojs_candisplayoverotherapps" id="autojs_candisplayoverotherapps">#</a></span></h3>
 <p><strong><code>6.2.0</code></strong></p>
 <ul>
 <li><ins><strong>returns</strong></ins> { <span class="type"><a href="dataTypes.html#datatypes_boolean">boolean</a></span> }</li>
 </ul>
-<p>获取 AutoJs6 的 <code>显示在其他应用上层</code> 权限状态.</p>
+<p>获取 AutoPG 的 <code>显示在其他应用上层</code> 权限状态.</p>
 <pre><code class="lang-js">console.log(autojs.canDisplayOverOtherApps()); // e.g. true
 </code></pre>
-<p>拥有 <code>显示在其他应用上层</code> 后, AutoJs6 可以使用悬浮窗工具, 并可通过脚本显示对话框或自定义浮动组件等.</p>
+<p>拥有 <code>显示在其他应用上层</code> 后, AutoPG 可以使用悬浮窗工具, 并可通过脚本显示对话框或自定义浮动组件等.</p>
 <h2>[p] versionName<span><a class="mark" href="#autojs_p_versionname" id="autojs_p_versionname">#</a></span></h2>
 <p><strong><code>6.2.0</code></strong></p>
 <ul>
@@ -384,8 +384,8 @@ console.log(autojs.version.date); /* 同上. */
 <ul>
 <li><strong>&lt;get&gt;</strong> <a href="dataTypes.html#datatypes_themecolor">ThemeColor</a></li>
 </ul>
-<p>获取 AutoJs6 的主题颜色实例.</p>
-<pre><code class="lang-js">autojs.themeColor.getColorPrimary(); /* 获取 AutoJs6 主题色的主色色值. */
+<p>获取 AutoPG 的主题颜色实例.</p>
+<pre><code class="lang-js">autojs.themeColor.getColorPrimary(); /* 获取 AutoPG 主题色的主色色值. */
 </code></pre>
 <h2>[p+] version<span><a class="mark" href="#autojs_p_version" id="autojs_p_version">#</a></span></h2>
 <h3>[p] name<span><a class="mark" href="#autojs_p_name" id="autojs_p_name">#</a></span></h3>
@@ -422,7 +422,7 @@ console.log(autojs.versionDate); /* 同上. */
 <li><strong>otherVersion</strong> { <span class="type"><a href="dataTypes.html#datatypes_string">string</a></span> | <span class="type"><a href="versionType.html#versiontype_c_version">Version</a></span> } - 待比较版本参数</li>
 <li><ins><strong>returns</strong></ins> { <span class="type"><a href="dataTypes.html#datatypes_boolean">boolean</a></span> }</li>
 </ul>
-<p>返回 AutoJs6 版本是否与参数对应的版本号等同.</p>
+<p>返回 AutoPG 版本是否与参数对应的版本号等同.</p>
 <pre><code class="lang-js">console.log(autojs.version.isEqual(&#39;6.2.0&#39;)); // e.g. true
 </code></pre>
 <h3>[m] isHigherThan<span><a class="mark" href="#autojs_m_ishigherthan" id="autojs_m_ishigherthan">#</a></span></h3>
@@ -432,7 +432,7 @@ console.log(autojs.versionDate); /* 同上. */
 <li><strong>otherVersion</strong> { <span class="type"><a href="dataTypes.html#datatypes_string">string</a></span> | <span class="type"><a href="versionType.html#versiontype_c_version">Version</a></span> } - 待比较版本参数</li>
 <li><ins><strong>returns</strong></ins> { <span class="type"><a href="dataTypes.html#datatypes_boolean">boolean</a></span> }</li>
 </ul>
-<p>返回 AutoJs6 版本是否高于待比较版本.</p>
+<p>返回 AutoPG 版本是否高于待比较版本.</p>
 <pre><code class="lang-js">console.log(autojs.version.isHigherThan(&#39;6.1.3&#39;)); // e.g. true
 </code></pre>
 <h3>[m] isLowerThan<span><a class="mark" href="#autojs_m_islowerthan" id="autojs_m_islowerthan">#</a></span></h3>
@@ -442,7 +442,7 @@ console.log(autojs.versionDate); /* 同上. */
 <li><strong>otherVersion</strong> { <span class="type"><a href="dataTypes.html#datatypes_string">string</a></span> | <span class="type"><a href="versionType.html#versiontype_c_version">Version</a></span> } - 待比较版本参数</li>
 <li><ins><strong>returns</strong></ins> { <span class="type"><a href="dataTypes.html#datatypes_boolean">boolean</a></span> }</li>
 </ul>
-<p>返回 AutoJs6 版本是否低于待比较版本.</p>
+<p>返回 AutoPG 版本是否低于待比较版本.</p>
 <pre><code class="lang-js">console.log(autojs.version.isLowerThan(&#39;6.2.0&#39;)); // e.g. true
 </code></pre>
 <h3>[m] isAtLeast<span><a class="mark" href="#autojs_m_isatleast" id="autojs_m_isatleast">#</a></span></h3>
@@ -452,7 +452,7 @@ console.log(autojs.versionDate); /* 同上. */
 <li><strong>otherVersion</strong> { <span class="type"><a href="dataTypes.html#datatypes_string">string</a></span> | <span class="type"><a href="versionType.html#versiontype_c_version">Version</a></span> } - 待比较版本参数</li>
 <li><ins><strong>returns</strong></ins> { <span class="type"><a href="dataTypes.html#datatypes_boolean">boolean</a></span> }</li>
 </ul>
-<p>返回 AutoJs6 版本是否不低于 (即大于等于) 参数对应的版本号.</p>
+<p>返回 AutoPG 版本是否不低于 (即大于等于) 参数对应的版本号.</p>
 <pre><code class="lang-js">console.log(autojs.version.isAtLeast(&#39;6.1.3&#39;)); // e.g. true
 </code></pre>
 <h4>isAtLeast(otherVersion, ignoreSuffix)<span><a class="mark" href="#autojs_isatleast_otherversion_ignoresuffix" id="autojs_isatleast_otherversion_ignoresuffix">#</a></span></h4>
@@ -462,7 +462,7 @@ console.log(autojs.versionDate); /* 同上. */
 <li><strong>[ ignoreSuffix = <code>false</code> ]</strong> { <span class="type"><a href="dataTypes.html#datatypes_boolean">boolean</a></span> } - 是否忽略版本后缀</li>
 <li><ins><strong>returns</strong></ins> { <span class="type"><a href="dataTypes.html#datatypes_boolean">boolean</a></span> }</li>
 </ul>
-<p>返回 AutoJs6 版本是否不低于 (即大于等于) 参数对应的版本号且根据 <code>ignoreSuffix</code> 参数决定是否忽略版本后缀.</p>
+<p>返回 AutoPG 版本是否不低于 (即大于等于) 参数对应的版本号且根据 <code>ignoreSuffix</code> 参数决定是否忽略版本后缀.</p>
 <pre><code class="lang-js">console.log(autojs.version.name); // e.g. 6.2.0-alpha9
 console.log(autojs.version.isAtLeast(&#39;6.2.0&#39;)); // e.g. false
 console.log(autojs.version.isAtLeast(&#39;6.2.0&#39;, true)); // e.g. true
